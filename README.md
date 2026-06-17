@@ -48,7 +48,7 @@ cd echoes-of-the-realm
 # 2. Install frontend dependencies
 npm install
 
-# 3. Install backend dependencies
+# 3. Install backend dependencies (the API in server/ has its own package.json)
 npm install --prefix server
 
 # 4. Create your local environment file

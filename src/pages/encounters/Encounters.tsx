@@ -45,15 +45,7 @@ export const Encounters = () => {
       {encountersQuery.isError && <p className="text-red-600">Failed to load encounters.</p>}
 
       {!encountersQuery.isLoading && !encountersQuery.isError && visibleEncounters.length === 0 && (
-        <div className="py-12 text-center">
-          <p className="mb-4 text-muted">No encounters saved yet.</p>
-          <Link
-            to="/encounters/create"
-            className="inline-block bg-brand hover:bg-brand-ink px-5 py-2 rounded-lg font-medium text-white"
-          >
-            ＋ Create encounter
-          </Link>
-        </div>
+        <p className="text-muted">No encounters saved yet. Create one to begin.</p>
       )}
 
       <div className="gap-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
