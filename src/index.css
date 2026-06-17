@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --color-canvas: #f4f5fb;
+  --color-ink: #1b2233;
+  --color-muted: #6b7385;
+  --color-line: #e7e9f2;
+  --color-brand: #5b4cf0;
+  --color-brand-ink: #4338ca;
+  --color-brand-soft: #efeefe;
+  --color-brand-border: #d9d6fb;
+  --color-sidebar: #0e1530;
+  --color-sidebar-ink: #9aa3ba;
+  --color-gold: #e0a43b;
+}
+
+/* Tailwind v4 no longer defaults buttons to a pointer cursor — restore it app-wide. */
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 600 700;
+  src: url('/fonts/inter-variable.woff2') format('woff2');
+}
+
+.grid-container-large {
+  display: grid;
+  height: 100vh;
+  /* Mobile: stacked — header, nav, then scrolling content. */
+  grid-template-rows: auto auto 1fr;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'header'
+    'nav'
+    'main';
+}
+
+/* md and up: sidebar layout. */
+@media (min-width: 768px) {
+  .grid-container-large {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'nav header'
+      'nav main';
+  }
+}
+
+header {
+  grid-area: header;
+}
+
+nav {
+  grid-area: nav;
+}
+
+main {
+  grid-area: main;
+  background: var(--color-canvas);
+  overflow-y: auto;
+}
